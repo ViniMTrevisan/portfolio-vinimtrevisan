@@ -1,22 +1,20 @@
 # Portfolio — Vinicius Meier Trevisan
 
-Portfólio pessoal construído com Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Framer Motion e next-intl.
+Portfólio pessoal construído com Next.js 16 (App Router), TypeScript, Tailwind CSS v4 e next-intl.
 
 ![Next JS](https://img.shields.io/badge/Next-16-black?style=for-the-badge&logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Framer](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=blue)
 
 ## Estrutura
 
-- **Hero** — nome, posicionamento, métricas de impacto e CTAs (CV, GitHub, LinkedIn).
-- **Trabalhos** — 4 estudos de caso (Vanguarda, WOW Lavacar, Alyra, Kybernus) com problema, stack e evidência de engenharia, mais 6 projetos secundários.
-- **Experiência** — WOW Lavacar, Vivo e Nex Solutions.
-- **Stack** — grupos de tecnologias usadas em produção.
-- **Sobre** — trajetória, princípios de trabalho e fatos rápidos.
-- **Contato** — email com copiar-para-área-de-transferência e canais diretos.
+- **Hero**: posicionamento, CV e uma execução de agente interativa com aprovação humana.
+- **Experiência**: WOW Lavacar e Vivo, com gráfico de antes e depois.
+- **Projetos**: Kybernus e Vanguarda em destaque, mais cinco projetos.
+- **Stack**: separado entre uso no trabalho e em projetos próprios.
+- **Sobre** e **Contato**.
 
-Conteúdo em português e inglês (`messages/pt.json` e `messages/en.json`). Estrutura dos projetos, stack e experiência em `src/data/site.ts`.
+Todo o texto fica em `messages/pt.json` e `messages/en.json`. Links e caminho do CV por idioma em `src/site.ts`.
 
 ## Rodando
 
@@ -38,7 +36,6 @@ Deploy na Vercel a partir da branch `main`. `src/app/robots.ts` e `src/app/sitem
 
 ## Acessibilidade e performance
 
-- Lighthouse (produção, mobile): 94 performance, 100 acessibilidade, 100 boas práticas, 100 SEO.
 - Contraste mínimo AA em todo o texto, foco visível, navegação por teclado e `prefers-reduced-motion` respeitado.
 
 ## Contato

@@ -1,127 +1,60 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
 @theme {
-  /* Colors - Soft Brutalism & Editorial */
-  --color-background: #0A0A0A; /* Deep Black */
-  --color-surface: #101010;
-  --color-foreground: #F5F5F0; /* Off-White Text */
+  /* Night green, the same surface as the LinkedIn banner */
+  --color-night: #10201c;
+  --color-night-raised: #1a2e28;
+  --color-mist: #f3efe4;
+  --color-mist-2: #b3c4ba;
 
-  --color-primary: #CCFF00; /* Neon Lime - Vibrant Accent */
-  --color-primary-foreground: #000000;
+  --color-page: #f5f7f5;
+  --color-card: #ffffff;
+  --color-raised: #e9eeea;
+  --color-ink: #14231f;
+  --color-ink-2: #465650;
+  --color-ink-3: #5f6f68;
+  --color-leaf: #1f6b4f;
 
-  --color-secondary: #F5F5F0;
-  --color-secondary-foreground: #0A0A0A;
+  /* Amber means one thing on this site: a person decides here */
+  --color-human: #f2b84b;
 
-  --color-muted: #1A1A1A;
-  --color-muted-foreground: #A1A1AA;
-
-  /* Animations */
-  --animate-reveal: reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-slow: marquee 70s linear infinite;
-
-  @keyframes reveal {
-    0% { transform: translateY(100%); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  --font-serif: var(--font-playfair);
-  --font-mono: var(--font-jetbrains);
-}
-
-:root {
-  --background: #0A0A0A;
-  --foreground: #F5F5F0;
-  --font-playfair: 'Playfair Display', serif;
-  --font-jetbrains: 'JetBrains Mono', monospace;
-}
-
-html {
-  scroll-padding-top: 96px;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
-  font-family: var(--font-jetbrains);
-  position: relative;
-}
-
-/* Film grain */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.03em;
-  }
+  html { scroll-padding-top: 24px; }
+  body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 3px; border-radius: 4px; }
+  .on-night :focus-visible { outline-color: var(--color-mist); }
+  .on-night .bg-card :focus-visible { outline-color: var(--color-leaf); }
+  ::selection { background: var(--color-leaf); color: #fff; }
 }
 
-::selection {
-  background-color: var(--color-primary);
-  color: black;
+@utility wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; @media (width >= 768px) { padding-inline: 40px; } }
+@utility rule { border-color: rgb(20 35 31 / 0.12); }
+@utility rule-night { border-color: rgb(243 239 228 / 0.14); }
+@utility edge-night { border-color: rgb(243 239 228 / 0.4); }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding-inline: 20px;
+  border-radius: 10px; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+  &:active { transform: scale(0.98); }
 }
+@utility link { text-decoration: underline; text-decoration-color: rgb(31 107 79 / 0.4); text-underline-offset: 4px; transition: text-decoration-color 150ms var(--ease-out); &:hover { text-decoration-color: currentColor; } }
 
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-  border-radius: 2px;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .step { animation: rise 400ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 50ms); }
 }
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-::-webkit-scrollbar-thumb {
-  background: #333;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
-}
-
-@utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 245, 240, 0.4);
-}
-
-@utility text-outline-lime {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(204, 255, 0, 0.85);
-}
-
-/* Vertical hairline grid used as section texture */
-@utility grid-lines {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 25% 100%;
-}
-
-@utility edge-fade {
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+  * { transition-duration: 0.001ms !important; }
 }

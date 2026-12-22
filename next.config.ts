@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 95]
   },
+  // The old CV file was linked from job applications
+  redirects: async () => [
+    { source: '/CV%20English%20-%20Vinicius%20Trevisan.pdf', destination: '/cv/CV-Vinicius-Trevisan-EN.pdf', permanent: true },
+  ],
   headers: async () => [
     {
       source: '/:path*',
