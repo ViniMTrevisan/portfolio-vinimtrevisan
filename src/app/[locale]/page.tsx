@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -171,8 +170,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           </div>
         </section>
 
-        <section id="about" className="wrap grid items-center gap-10 pb-14 md:grid-cols-[320px_1fr] md:gap-16 md:pb-28">
-          <Image src="/vinicius.jpg" alt={t("About.alt")} width={368} height={460} sizes="320px" className="aspect-[4/5] w-full max-w-[220px] md:max-w-[320px] rounded-2xl object-cover" />
+        <section id="about" className="wrap grid items-center gap-10 pb-14 md:gap-16 md:pb-28">
           <div>
             <h2 className={h2}>{t("About.title")}</h2>
             {(t.raw("About.p") as string[]).map((p) => <p key={p} className="mt-6 max-w-[38rem] text-lg leading-7 text-ink-2">{p}</p>)}
