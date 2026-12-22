@@ -26,6 +26,11 @@
   ::selection { background: var(--color-ink); color: #fff; }
 }
 
+/* Side by side text and scene, and phones held sideways */
+@custom-variant wide (@media (width >= 768px) and (aspect-ratio > 9/10));
+@custom-variant not-wide (@media not ((width >= 768px) and (aspect-ratio > 9/10)));
+@custom-variant short (@media (height <= 520px) and (aspect-ratio > 1));
+
 @utility wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 20px; @media (width >= 768px) { padding-inline: 56px; } }
 @utility poster { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; letter-spacing: -0.015em; line-height: 0.82; }
 @utility btn {
@@ -35,38 +40,33 @@
   &:active { transform: scale(0.98); }
 }
 
-/* The stack. Orthographic isometric view, so every layer is plain 2D: a squashed
-   diamond, the same diamond lower down, and a rectangle that joins them. */
-.stage { --gap: 110px; --scale: 0.88; --x: 71%; --y0: 51%; }
-@media (width < 1280px), (height < 820px) { .stage { --scale: 0.74; } }
-@media (width >= 1440px) { .stage { --x: calc(50% + 302px); } }
-@media (width >= 1600px) and (height >= 980px) { .stage { --scale: 1.02; --x: calc(50% + 330px); } }
-@media (width < 1200px) { .stage { --scale: 0.58; --x: 76%; } }
-@media (width < 900px) { .stage { --scale: 0.54; } }
-@media (width < 768px) { .stage { --gap: 62px; --scale: 0.56; --x: 50%; --y0: 76%; } }
-@media (width < 768px) and (height < 740px) { .stage { --gap: 50px; --scale: 0.44; --y0: 82%; } }
-
-@media (width >= 768px) and (height < 820px) { .layer-text { padding-bottom: 48px; } .layer-text > * + * { margin-top: 16px; } }
-
-.stack { position: absolute; left: var(--x); top: var(--y0); transform: scale(var(--scale)); }
-.layer { position: absolute; left: -220px; top: -220px; width: 440px; height: 440px; transform: translate3d(0, calc(var(--y) * var(--gap)), 0); opacity: var(--o); will-change: transform, opacity; }
-.face { position: absolute; inset: 0; border-radius: 36px; transform: scaleY(0.559) rotate(-45deg); }
-.edge { position: absolute; left: -76px; width: 592px; top: 220px; height: 22px; }
-/* Contents switch on one by one as the reader reaches the layer */
-.ld { opacity: clamp(0.34, calc(var(--p) * var(--n) - var(--k)), 1); }
-
-@media (width < 768px) { /* Phones: incoming text passes under the stack, so it shows once clear of it */
-  .fade { opacity: var(--t, 1); } }
+/* The film: a long section with one pinned screen. Plain stacked sections until the 3D scene is live. */
+.film { position: relative; }
+.film-mark { display: none; }
+.film-canvas { display: none; }
+.film:not([data-live]) .film-panel { display: grid; min-height: 100svh; }
+.film:not([data-live]) .film-panel:last-of-type { display: none; }
+.film[data-live] {
+  height: calc(var(--film) * 100svh);
+  .film-mark { display: block; position: absolute; top: calc(var(--k) * 100svh); }
+  .film-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--color-sky); }
+  .film-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .film-panel { position: absolute; inset: 0; min-height: 0; background: none !important; transform: scale(calc(1 - 0.1 * var(--far, 0) + 0.22 * var(--near, 0))); transform-origin: 25% 50%; will-change: transform, opacity; }
+  .film-panel:not(:first-of-type) { visibility: hidden; }
+  .film-panel:first-of-type .film-still { opacity: 0; transition: opacity 400ms 500ms; }
+  .words { filter: blur(calc(14px * (var(--far, 0) + var(--near, 0)))); }
+  .film-panel:not(:first-of-type) .film-still { display: none; }
+  [data-rail] { display: flex; visibility: hidden; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
+    /* Each result lights up as it reaches the reader */
+    .row { animation: row linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
     .in { animation: in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .grow { transform-origin: left; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    .pop { animation: pop linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--k) * 8%) entry calc(70% + var(--k) * 8%); }
   }
 }
+@keyframes row { from { opacity: 0.12; transform: translateY(40px); } }
 @keyframes in { from { transform: translateY(72px) scale(0.96); } }
-@keyframes grow { from { transform: scaleX(0); } }
-@keyframes pop { from { opacity: 0.1; transform: scale(0.8); } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.001ms !important; } }

@@ -26,9 +26,9 @@
     "cv": "Baixar CV"
   },
   "Layers": {
-    "nav": "Camadas do stack",
+    "nav": "Camadas da stack",
     "work": "No trabalho",
-    "own": "Projetos meus",
+    "own": "Meus projetos",
     "items": [
       {
         "name": "Interface",
@@ -40,11 +40,11 @@
         "name": "Agentes",
         "text": "conversas por dia na plataforma de agentes de IA que construí na WOW Lavacar",
         "work": "RAG, tool calling, aprovação humana, avaliação de LLMs",
-        "own": "Gemini, assistentes com 55 ferramentas"
+        "own": "Gemini, 55 ferramentas"
       },
       {
         "name": "Serviços",
-        "text": "por automação na WOW, contra 1.628 ms antes, depois que troquei o Pipefy por um motor próprio",
+        "text": "por automação na WOW. Eram 1.628 ms antes de eu trocar o Pipefy por um motor próprio",
         "work": "NestJS, Node.js, Python, FastAPI",
         "own": "Java 21, Spring Boot, RabbitMQ"
       },
@@ -56,79 +56,96 @@
       },
       {
         "name": "Cloud",
-        "text": "para ter um projeto com Docker, Terraform e CI/CD prontos, com o Kybernus, meu CLI open source",
+        "text": "para criar um projeto com Docker, Terraform e CI/CD, usando o Kybernus, meu CLI open source",
         "work": "GCP, DigitalOcean, CI/CD",
         "own": "AWS, Terraform, Docker, Azure"
       }
-    ]
+    ],
+    "end": "Uma stack, um engenheiro"
   },
   "Exp": {
     "title": "Experiência",
-    "before": "Antes",
-    "after": "Depois",
     "wow": {
       "role": "Engenheiro de Software",
       "period": "Mai 2026 até hoje",
-      "lead": "Construo os agentes de IA, as automações e as integrações por trás de uma rede de lava-rápidos."
-    },
-    "chat": {
-      "t": "Agente de vendas no WhatsApp",
-      "d": "Em produção. Qualifica leads de anúncios, agenda visitas e emite vouchers.",
-      "name": "Agente comercial",
-      "m1": "Oi! Posso visitar a loja no sábado?",
-      "m2": "Claro. De manhã ou à tarde?",
-      "m3": "De manhã, umas 10h",
-      "need": "Precisa da sua aprovação",
-      "ask": "Agendar sábado às 10h para Marina?",
-      "yes": "Aprovar",
-      "no": "Recusar",
-      "ok": "Agendado! Até sábado, às 10h",
-      "ko": "Vou chamar alguém da equipe",
-      "again": "Testar de novo",
-      "sample": "Demo simplificada, dados fictícios"
-    },
-    "platform": {
-      "t": "Plataforma de agentes de IA",
-      "d": "Multiempresa, com qualquer provedor de modelo. Ferramentas têm limite de autonomia, agentes têm rollback e cada execução registra seu custo.",
-      "chart": "Prompt típico, em caracteres",
-      "b": "182 mil",
-      "a": "48 mil"
-    },
-    "photo": {
-      "t": "Auditoria de fotos por IA",
-      "d": "Alarmes falsos em fotos válidas, em um benchmark de 152 casos que criei. Ela ainda sinaliza cerca de 92% das claramente ruins.",
-      "alt": "Ilustração de oito fotos de carros auditadas, uma delas sinalizada"
-    },
-    "flow": {
-      "t": "Motor de workflows",
-      "d": "Requisições por webhook depois de tirar 18 automações do Pipefy. Também corrigiu 170+ cards dessincronizados."
-    },
-    "nfe": {
-      "t": "Emissão de NFS-e",
-      "d": "Menos tempo para emitir uma nota, em 14 unidades e 4 projetos"
-    },
-    "voucher": {
-      "t": "Campanhas e contratos",
-      "price": "US$650/mês",
-      "d": "Assinatura do Voucherify, trocada por um motor de campanhas próprio",
-      "more": "Também fiz a assinatura de contratos com trilha de auditoria e uma central de reclamações com triagem por IA"
+      "lead": "Construo os agentes de IA, as automações e as integrações por trás de uma rede de lava-rápidos.",
+      "rows": [
+        {
+          "n": "140+",
+          "was": "",
+          "t": "Plataforma de agentes de IA",
+          "d": "Usada por 80+ pessoas. Funciona com qualquer provedor de modelo, limita o que cada ferramenta faz sozinha, faz rollback de agentes e registra o custo de cada execução.",
+          "u": "conversas por dia"
+        },
+        {
+          "n": "No ar",
+          "was": "",
+          "t": "Agente de vendas no WhatsApp",
+          "d": "Qualifica leads de anúncios, agenda visitas e emite vouchers, e uma checagem detecta confirmações sem agendamento real.",
+          "u": "em produção"
+        },
+        {
+          "n": "249 ms",
+          "was": "1.628 ms",
+          "t": "Motor de workflows",
+          "d": "Substituiu o Pipefy em 18 automações. As requisições por webhook caíram de 5 para 1, e 170+ cards dessincronizados foram corrigidos.",
+          "u": "por automação"
+        },
+        {
+          "n": "0%",
+          "was": "56%",
+          "t": "Auditoria de fotos por IA",
+          "d": "Medido em um benchmark de 152 casos que criei. Ela ainda sinaliza cerca de 92% das fotos claramente ruins.",
+          "u": "de alarmes falsos em fotos válidas"
+        },
+        {
+          "n": "48 mil",
+          "was": "182 mil",
+          "t": "Sistema de prompts",
+          "d": "Depois de dividir os prompts em camadas e 31 skills.",
+          "u": "caracteres em um prompt típico"
+        },
+        {
+          "n": "90%+",
+          "was": "",
+          "t": "Emissão de NFS-e",
+          "d": "Roda em 14 unidades e 4 bases de código.",
+          "u": "menos tempo por nota fiscal"
+        },
+        {
+          "n": "US$650",
+          "was": "",
+          "t": "Campanhas e contratos",
+          "d": "Nosso motor de campanhas próprio ficou no lugar. Também fiz a assinatura de contratos com trilha de auditoria e uma central de reclamações com triagem por IA.",
+          "u": "por mês de Voucherify, substituído"
+        }
+      ]
     },
     "vivo": {
       "role": "Estágio em Engenharia de Software",
       "period": "Set 2025 a mai 2026",
       "lead": "Único desenvolvedor do time de backlog em uma das maiores empresas de telecom do Brasil.",
-      "tiles": [
+      "rows": [
         {
           "n": "99%",
-          "d": "menos latência em consultas históricas, com Next.js, FastAPI, parsers em Rust e cache em RAM/Parquet"
+          "was": "",
+          "t": "Dashboard de monitoramento",
+          "d": "Usado por 1.200+ técnicos. Feito com Next.js, FastAPI, parsers em Rust e cache em RAM/Parquet.",
+          "u": "menos latência em consultas históricas"
+        },
+        {
+          "n": "800 mil+",
+          "was": "",
+          "t": "Pipelines de dados",
+          "d": "Dados B2B e B2C unificados em Python, com troca atômica de tabelas para evitar indisponibilidade.",
+          "u": "registros por mês"
         },
         {
           "n": "12 h",
-          "d": "economizadas por semana, aproximadamente, com automações em Playwright"
-        },
-        {
-          "n": "2 → 1",
-          "d": "dados B2B e B2C unificados em um pipeline Python, com troca atômica de tabelas para evitar indisponibilidade"
+          "was": "",
+          "t": "Automação",
+          "d": "Estimativa aproximada, de trabalho repetitivo que automatizei com Playwright.",
+          "u": "economizadas por semana"
         }
       ]
     },
@@ -154,7 +171,9 @@
     },
     "graviq": {
       "role": "Cofundador",
-      "d": "Montamos times de agentes de IA para a indústria"
+      "period": "",
+      "lead": "Montamos times de agentes de IA para a indústria.",
+      "rows": []
     }
   },
   "Work": {

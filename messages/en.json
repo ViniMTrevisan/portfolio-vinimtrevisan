@@ -40,7 +40,7 @@
         "name": "Agents",
         "text": "conversations a day on the AI agent platform I built at WOW Lavacar",
         "work": "RAG, tool calling, human approval, LLM evaluation",
-        "own": "Gemini, assistants with 55 tools"
+        "own": "Gemini, 55 tools"
       },
       {
         "name": "Services",
@@ -56,79 +56,96 @@
       },
       {
         "name": "Cloud",
-        "text": "to a project with Docker, Terraform and CI/CD in place, using Kybernus, my open source CLI",
+        "text": "to set up a project with Docker, Terraform and CI/CD, using Kybernus, my open source CLI",
         "work": "GCP, DigitalOcean, CI/CD",
         "own": "AWS, Terraform, Docker, Azure"
       }
-    ]
+    ],
+    "end": "One stack, one engineer"
   },
   "Exp": {
     "title": "Experience",
-    "before": "Before",
-    "after": "After",
     "wow": {
       "role": "Software Engineer",
       "period": "May 2026 to present",
-      "lead": "I build the AI agents, automations and integrations behind a car wash network."
-    },
-    "chat": {
-      "t": "WhatsApp sales agent",
-      "d": "Live in production. Qualifies ad leads, books visits and issues vouchers.",
-      "name": "Sales agent",
-      "m1": "Hi! Can I visit the store on Saturday?",
-      "m2": "Sure. Morning or afternoon?",
-      "m3": "Morning, around 10",
-      "need": "Needs your approval",
-      "ask": "Book Saturday at 10:00 for Marina?",
-      "yes": "Approve",
-      "no": "Decline",
-      "ok": "Booked! See you Saturday at 10:00",
-      "ko": "Let me bring in someone from the team",
-      "again": "Try again",
-      "sample": "Simplified demo, made-up data"
-    },
-    "platform": {
-      "t": "AI agent platform",
-      "d": "Multi-tenant, any model provider. Tools have autonomy limits, agents can be rolled back, and every run logs its cost.",
-      "chart": "Typical prompt, in characters",
-      "b": "182k",
-      "a": "48k"
-    },
-    "photo": {
-      "t": "AI photo audit",
-      "d": "False alarms on valid photos, across a 152-case benchmark I built. It still flags about 92% of clearly bad ones.",
-      "alt": "Illustration of eight audited car photos, one of them flagged"
-    },
-    "flow": {
-      "t": "Workflow engine",
-      "d": "Requests per webhook after moving 18 automations off Pipefy. It also fixed 170+ cards that were out of sync."
-    },
-    "nfe": {
-      "t": "Electronic invoicing",
-      "d": "Less time to issue a tax invoice, across 14 locations and 4 codebases"
-    },
-    "voucher": {
-      "t": "Campaigns and contracts",
-      "price": "US$650/month",
-      "d": "Voucherify subscription, replaced by our own campaign engine",
-      "more": "I also built contract signing with an audit trail and a complaints hub with AI triage"
+      "lead": "I build the AI agents, automations and integrations behind a car wash network.",
+      "rows": [
+        {
+          "n": "140+",
+          "was": "",
+          "t": "AI agent platform",
+          "d": "Used by 80+ people. Works with any model provider, limits what each tool can do alone, rolls agents back and logs the cost of every run.",
+          "u": "conversations a day"
+        },
+        {
+          "n": "Live",
+          "was": "",
+          "t": "WhatsApp sales agent",
+          "d": "It qualifies ad leads, books visits and issues vouchers, and a check catches confirmations with no real booking behind them.",
+          "u": "in production"
+        },
+        {
+          "n": "249 ms",
+          "was": "1,628 ms",
+          "t": "Workflow engine",
+          "d": "Replaced Pipefy across 18 automations. Requests per webhook went from 5 to 1, and 170+ out-of-sync cards were fixed.",
+          "u": "per automation"
+        },
+        {
+          "n": "0%",
+          "was": "56%",
+          "t": "AI photo audit",
+          "d": "Measured on a 152-case benchmark I built. It still flags about 92% of clearly bad photos.",
+          "u": "false alarms on valid photos"
+        },
+        {
+          "n": "48k",
+          "was": "182k",
+          "t": "Prompt system",
+          "d": "After splitting the prompts into layers and 31 skills.",
+          "u": "characters in a typical prompt"
+        },
+        {
+          "n": "90%+",
+          "was": "",
+          "t": "Electronic invoicing",
+          "d": "Runs across 14 locations and 4 codebases.",
+          "u": "less time per tax invoice"
+        },
+        {
+          "n": "US$650",
+          "was": "",
+          "t": "Campaigns and contracts",
+          "d": "Our own campaign engine took its place. I also built contract signing with an audit trail and a complaints hub with AI triage.",
+          "u": "a month for Voucherify, replaced"
+        }
+      ]
     },
     "vivo": {
       "role": "Software Engineer Intern",
       "period": "Sep 2025 to May 2026",
       "lead": "The only developer on the backlog team at one of Brazil's largest telecoms.",
-      "tiles": [
+      "rows": [
         {
           "n": "99%",
-          "d": "lower latency on historical queries, with Next.js, FastAPI, Rust parsers and a RAM/Parquet cache"
+          "was": "",
+          "t": "Monitoring dashboard",
+          "d": "Used by 1,200+ technicians. Built with Next.js, FastAPI, Rust parsers and a RAM/Parquet cache.",
+          "u": "lower latency on historical queries"
+        },
+        {
+          "n": "800k+",
+          "was": "",
+          "t": "Data pipelines",
+          "d": "B2B and B2C data unified in Python, with atomic table swaps to avoid downtime.",
+          "u": "records a month"
         },
         {
           "n": "12 h",
-          "d": "saved every week, roughly, by Playwright automations"
-        },
-        {
-          "n": "2 → 1",
-          "d": "B2B and B2C data unified in one Python pipeline, with atomic table swaps to avoid downtime"
+          "was": "",
+          "t": "Automation",
+          "d": "A rough estimate, from repetitive work I automated with Playwright.",
+          "u": "saved every week"
         }
       ]
     },
@@ -154,7 +171,9 @@
     },
     "graviq": {
       "role": "Co-founder",
-      "d": "We build AI agent teams for industrial companies"
+      "period": "",
+      "lead": "We build AI agent teams for industrial companies.",
+      "rows": []
     }
   },
   "Work": {

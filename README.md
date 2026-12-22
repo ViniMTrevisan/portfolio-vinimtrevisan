@@ -1,6 +1,6 @@
 # Portfolio — Vinicius Meier Trevisan
 
-Portfólio pessoal construído com Next.js 16 (App Router), TypeScript, Tailwind CSS v4 e next-intl.
+Portfólio pessoal construído com Next.js 16 (App Router), TypeScript, Tailwind CSS v4, three.js e next-intl.
 
 ![Next JS](https://img.shields.io/badge/Next-16-black?style=for-the-badge&logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
@@ -8,8 +8,9 @@ Portfólio pessoal construído com Next.js 16 (App Router), TypeScript, Tailwind
 
 ## Estrutura
 
-- **Stack** (`src/components/Stack.tsx`): o hero e as cinco camadas (interface, agentes, serviços, dados, cloud). O scroll define a posição, e cada camada carrega seu conteúdo ao ser alcançada. É 2D puro em CSS, sem biblioteca 3D nem scroll hijack.
-- **Experiência** (`src/components/Experience.tsx`): WOW Lavacar, Vivo e formação, com uma demo interativa do agente de WhatsApp.
+- **Stack** (`src/components/Stack.tsx`): o hero e as cinco camadas (interface, agentes, serviços, dados, cloud). O scroll move a câmera para dentro de cada camada.
+- **Cena 3D** (`src/components/world.ts`): three.js, carregado depois da página. Tudo na tela depende só da posição do scroll. Sem WebGL ou com `prefers-reduced-motion`, as camadas viram seções normais com as imagens de `public/film`. Mudou a cena? Gere essas imagens de novo.
+- **Experiência** (`src/components/Experience.tsx`): WOW Lavacar, Vivo, Graviq e formação.
 - **Projetos** e **Contato** (`src/app/[locale]/page.tsx`).
 
 Todo o texto fica em `messages/pt.json` e `messages/en.json`. Links e caminho do CV por idioma em `src/site.ts`.
