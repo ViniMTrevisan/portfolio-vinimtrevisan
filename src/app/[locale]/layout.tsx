@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono, Onest } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { site } from "@/site";
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["wdth", "opsz"], variable: "--font-bricolage", display: "swap" });
+const onest = Onest({ subsets: ["latin"], variable: "--font-onest", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 type Props = { params: Promise<{ locale: string }> };
@@ -28,7 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#10201c" };
+export const viewport: Viewport = { themeColor: "#dce5f2" };
+
+// Unknown first segments are a 404, not the home page
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -38,7 +42,7 @@ export default async function LocaleLayout({ children, params }: Props & { child
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <html lang={locale === "pt" ? "pt-BR" : "en"} className={`${figtree.variable} ${jetbrains.variable}`}>
+    <html lang={locale === "pt" ? "pt-BR" : "en"} className={`${bricolage.variable} ${onest.variable} ${jetbrains.variable}`}>
       <body className="antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

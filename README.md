@@ -8,11 +8,9 @@ Portfólio pessoal construído com Next.js 16 (App Router), TypeScript, Tailwind
 
 ## Estrutura
 
-- **Hero**: posicionamento, CV e uma execução de agente interativa com aprovação humana.
-- **Experiência**: WOW Lavacar e Vivo, com gráfico de antes e depois.
-- **Projetos**: Kybernus e Vanguarda em destaque, mais cinco projetos.
-- **Stack**: separado entre uso no trabalho e em projetos próprios.
-- **Sobre** e **Contato**.
+- **Stack** (`src/components/Stack.tsx`): o hero e as cinco camadas (interface, agentes, serviços, dados, cloud). O scroll define a posição, e cada camada carrega seu conteúdo ao ser alcançada. É 2D puro em CSS, sem biblioteca 3D nem scroll hijack.
+- **Experiência** (`src/components/Experience.tsx`): WOW Lavacar, Vivo e formação, com uma demo interativa do agente de WhatsApp.
+- **Projetos** e **Contato** (`src/app/[locale]/page.tsx`).
 
 Todo o texto fica em `messages/pt.json` e `messages/en.json`. Links e caminho do CV por idioma em `src/site.ts`.
 

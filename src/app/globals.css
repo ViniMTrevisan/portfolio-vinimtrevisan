@@ -1,60 +1,72 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 @theme {
-  /* Night green, the same surface as the LinkedIn banner */
-  --color-night: #10201c;
-  --color-night-raised: #1a2e28;
-  --color-mist: #f3efe4;
-  --color-mist-2: #b3c4ba;
-
-  --color-page: #f5f7f5;
-  --color-card: #ffffff;
-  --color-raised: #e9eeea;
-  --color-ink: #14231f;
-  --color-ink-2: #465650;
-  --color-ink-3: #5f6f68;
-  --color-leaf: #1f6b4f;
-
-  /* Amber means one thing on this site: a person decides here */
-  --color-human: #f2b84b;
-
+  --color-sky: #dce5f2;
+  --color-ink: #111a2e;
+  --color-ink-2: #43506b;
+  --color-coral: #ff5a36;
+  --color-violet: #5b3df0;
+  --color-sun: #ffc21f;
+  --color-mint: #1fae8b;
+  --color-pink: #ff9ed2;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html { scroll-padding-top: 24px; }
-  body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
-  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  html { background: var(--color-sky); }
+  body { color: var(--color-ink); font-family: var(--font-sans); }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 3px; border-radius: 4px; }
-  .on-night :focus-visible { outline-color: var(--color-mist); }
-  .on-night .bg-card :focus-visible { outline-color: var(--color-leaf); }
-  ::selection { background: var(--color-leaf); color: #fff; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-ink); color: #fff; }
 }
 
-@utility wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; @media (width >= 768px) { padding-inline: 40px; } }
-@utility rule { border-color: rgb(20 35 31 / 0.12); }
-@utility rule-night { border-color: rgb(243 239 228 / 0.14); }
-@utility edge-night { border-color: rgb(243 239 228 / 0.4); }
+@utility wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 20px; @media (width >= 768px) { padding-inline: 56px; } }
+@utility poster { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; letter-spacing: -0.015em; line-height: 0.82; }
 @utility btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding-inline: 20px;
-  border-radius: 10px; font-size: 16px; font-weight: 500; white-space: nowrap; cursor: pointer;
-  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding-inline: 22px;
+  border-radius: 14px; font-size: 17px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
   &:active { transform: scale(0.98); }
 }
-@utility link { text-decoration: underline; text-decoration-color: rgb(31 107 79 / 0.4); text-underline-offset: 4px; transition: text-decoration-color 150ms var(--ease-out); &:hover { text-decoration-color: currentColor; } }
+
+/* The stack. Orthographic isometric view, so every layer is plain 2D: a squashed
+   diamond, the same diamond lower down, and a rectangle that joins them. */
+.stage { --gap: 110px; --scale: 0.88; --x: 71%; --y0: 51%; }
+@media (width < 1280px), (height < 820px) { .stage { --scale: 0.74; } }
+@media (width >= 1440px) { .stage { --x: calc(50% + 302px); } }
+@media (width >= 1600px) and (height >= 980px) { .stage { --scale: 1.02; --x: calc(50% + 330px); } }
+@media (width < 1200px) { .stage { --scale: 0.58; --x: 76%; } }
+@media (width < 900px) { .stage { --scale: 0.54; } }
+@media (width < 768px) { .stage { --gap: 62px; --scale: 0.56; --x: 50%; --y0: 76%; } }
+@media (width < 768px) and (height < 740px) { .stage { --gap: 50px; --scale: 0.44; --y0: 82%; } }
+
+@media (width >= 768px) and (height < 820px) { .layer-text { padding-bottom: 48px; } .layer-text > * + * { margin-top: 16px; } }
+
+.stack { position: absolute; left: var(--x); top: var(--y0); transform: scale(var(--scale)); }
+.layer { position: absolute; left: -220px; top: -220px; width: 440px; height: 440px; transform: translate3d(0, calc(var(--y) * var(--gap)), 0); opacity: var(--o); will-change: transform, opacity; }
+.face { position: absolute; inset: 0; border-radius: 36px; transform: scaleY(0.559) rotate(-45deg); }
+.edge { position: absolute; left: -76px; width: 592px; top: 220px; height: 22px; }
+/* Contents switch on one by one as the reader reaches the layer */
+.ld { opacity: clamp(0.34, calc(var(--p) * var(--n) - var(--k)), 1); }
+
+@media (width < 768px) { /* Phones: incoming text passes under the stack, so it shows once clear of it */
+  .fade { opacity: var(--t, 1); } }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .step { animation: rise 400ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 50ms); }
+  @supports (animation-timeline: view()) {
+    .in { animation: in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .grow { transform-origin: left; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .pop { animation: pop linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--k) * 8%) entry calc(70% + var(--k) * 8%); }
+  }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.001ms !important; }
-}
+@keyframes in { from { transform: translateY(72px) scale(0.96); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes pop { from { opacity: 0.1; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.001ms !important; } }

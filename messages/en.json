@@ -2,8 +2,7 @@
   "Nav": {
     "experience": "Experience",
     "work": "Projects",
-    "stack": "Stack",
-    "about": "About",
+    "about": "Education",
     "contact": "Contact",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -11,265 +10,190 @@
   },
   "Meta": {
     "title": "Vinicius Trevisan, full stack software engineer",
-    "description": "Full stack software and AI agents that ask before they act. TypeScript, NestJS, Angular, React and Python. Based in Curitiba, Brazil, open to remote roles."
+    "description": "Full stack software engineer building AI agents, the systems under them and the screens on top. TypeScript, NestJS, Angular, React and Python. Curitiba, Brazil, open to remote roles."
+  },
+  "Contact": {
+    "title": "Open to remote and contractor roles",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "cv": "Download CV",
+    "rights": "© {year} Vinicius Meier Trevisan"
   },
   "Hero": {
-    "title": "Full stack software and AI agents that ask before they act",
-    "sub": "I'm Vinicius Trevisan, a full stack software engineer in Curitiba, Brazil (UTC-3), open to remote and contractor roles. The agent platform I built at WOW Lavacar handles 140+ conversations a day for 80+ users.",
-    "cta_work": "See my work",
-    "cta_cv": "Download CV"
+    "title": "Full stack, all the way down",
+    "sub": "I'm Vinicius Trevisan, a software engineer in Curitiba, Brazil. I build AI agents, the systems under them and the screens on top.",
+    "cta": "See my experience",
+    "cv": "Download CV"
   },
-  "Run": {
-    "title": "Try it: you approve or decline",
-    "sample": "Simplified example with made-up data",
-    "message": "Message",
-    "message_body": "Can I book a wash for Saturday at 10?",
-    "route": "Route",
-    "route_body": "Sent to the sales agent",
-    "tools": "Use tools",
-    "tools_body": "Saturday 10:00 is free",
-    "human": "Human decides",
-    "ask": "Book Saturday at 10:00 for Marina?",
-    "approve": "Approve",
-    "decline": "Decline",
-    "waiting": "Waiting for you",
-    "approved": "Approved by you",
-    "declined": "Declined by you",
-    "ok": "Booked. Marina gets the confirmation now.",
-    "no": "Nothing was booked. The agent hands the chat to a person.",
-    "again": "Run again"
-  },
-  "Experience": {
-    "title": "What I've built at work",
-    "chart": "Before and after",
-    "before": "Before",
-    "after": "After",
-    "metrics": [
+  "Layers": {
+    "nav": "Layers of the stack",
+    "work": "At work",
+    "own": "My projects",
+    "items": [
       {
-        "label": "False alarms on valid photos",
-        "note": "AI photo audit, 152-case benchmark",
-        "before": "56%",
-        "after": "0%",
-        "ratio": 0
+        "name": "Interface",
+        "text": "technicians served by the monitoring dashboard I built at Vivo",
+        "work": "Angular, React, Next.js",
+        "own": "React Native, Expo"
       },
       {
-        "label": "Automation latency",
-        "note": "After replacing Pipefy",
-        "before": "1,628 ms",
-        "after": "249 ms",
-        "ratio": 0.153
+        "name": "Agents",
+        "text": "conversations a day on the AI agent platform I built at WOW Lavacar",
+        "work": "RAG, tool calling, human approval, LLM evaluation",
+        "own": "Gemini, assistants with 55 tools"
       },
       {
-        "label": "Typical prompt size",
-        "note": "Characters sent to the model",
-        "before": "182k",
-        "after": "48k",
-        "ratio": 0.264
+        "name": "Services",
+        "text": "per automation at WOW, down from 1,628 ms, after I replaced Pipefy with our own engine",
+        "work": "NestJS, Node.js, Python, FastAPI",
+        "own": "Java 21, Spring Boot, RabbitMQ"
       },
       {
-        "label": "Requests per webhook",
-        "note": "18 automations moved to TypeScript",
-        "before": "5",
-        "after": "1",
-        "ratio": 0.2
-      }
-    ],
-    "jobs": [
-      {
-        "company": "WOW Lavacar",
-        "role": "Software Engineer",
-        "period": "May 2026 to present",
-        "summary": "I build the AI agents, automations and integrations behind a car wash network's operations.",
-        "stack": [
-          "TypeScript",
-          "NestJS",
-          "Angular",
-          "MongoDB",
-          "BigQuery",
-          "GCP",
-          "DigitalOcean"
-        ],
-        "items": [
-          {
-            "t": "AI agent platform",
-            "d": "Multi-tenant and provider-agnostic, in NestJS and Angular. RAG, tool calling with human approval, autonomy limits per tool, versioned agents with rollback, and cost and audit logs for every run."
-          },
-          {
-            "t": "WhatsApp sales agent",
-            "d": "Live in production. It qualifies ad leads, books visits and issues vouchers. A check catches booking confirmations with no real booking behind them."
-          },
-          {
-            "t": "AI photo audit",
-            "d": "Checks store checklist photos. I built the benchmark used to tune it, and it still flags about 92% of clearly bad photos."
-          },
-          {
-            "t": "Workflow engine",
-            "d": "Replaced Pipefy with our own engine. Two-way reconciliation fixed 170+ cards that had drifted apart."
-          },
-          {
-            "t": "Electronic invoicing",
-            "d": "Brazilian tax invoices end to end across 4 codebases and 14 locations, cutting issuance time by 90%+."
-          },
-          {
-            "t": "Campaigns, contracts and complaints",
-            "d": "An in-house campaign engine that replaced Voucherify (US$650/month), contract signing with an audit trail, and a complaints hub with AI triage."
-          }
-        ]
+        "name": "Data",
+        "text": "records a month through the pipelines I built at Vivo",
+        "work": "MongoDB, BigQuery, SQL Server, Pandas",
+        "own": "PostgreSQL, Redis, MySQL"
       },
       {
-        "company": "Vivo (Telefônica Brasil)",
-        "role": "Software Engineer Intern",
-        "period": "Sep 2025 to May 2026",
-        "summary": "Only developer on the backlog team at one of Brazil's largest telecom companies.",
-        "stack": [
-          "Python",
-          "FastAPI",
-          "Next.js",
-          "SQL Server",
-          "Rust"
-        ],
-        "items": [
-          {
-            "t": "Monitoring dashboard",
-            "d": "Cut historical query latency by 99% for 1,200+ technicians, with Next.js, FastAPI, Rust parsers and RAM/Parquet caching."
-          },
-          {
-            "t": "Data pipelines",
-            "d": "Python and Pandas ETL that unifies B2B and B2C data at 800k+ records a month, with atomic table swaps to avoid downtime during loads."
-          }
-        ]
+        "name": "Cloud",
+        "text": "to a project with Docker, Terraform and CI/CD in place, using Kybernus, my open source CLI",
+        "work": "GCP, DigitalOcean, CI/CD",
+        "own": "AWS, Terraform, Docker, Azure"
       }
     ]
   },
+  "Exp": {
+    "title": "Experience",
+    "before": "Before",
+    "after": "After",
+    "wow": {
+      "role": "Software Engineer",
+      "period": "May 2026 to present",
+      "lead": "I build the AI agents, automations and integrations behind a car wash network."
+    },
+    "chat": {
+      "t": "WhatsApp sales agent",
+      "d": "Live in production. Qualifies ad leads, books visits and issues vouchers.",
+      "name": "Sales agent",
+      "m1": "Hi! Can I visit the store on Saturday?",
+      "m2": "Sure. Morning or afternoon?",
+      "m3": "Morning, around 10",
+      "need": "Needs your approval",
+      "ask": "Book Saturday at 10:00 for Marina?",
+      "yes": "Approve",
+      "no": "Decline",
+      "ok": "Booked! See you Saturday at 10:00",
+      "ko": "Let me bring in someone from the team",
+      "again": "Try again",
+      "sample": "Simplified demo, made-up data"
+    },
+    "platform": {
+      "t": "AI agent platform",
+      "d": "Multi-tenant, any model provider. Tools have autonomy limits, agents can be rolled back, and every run logs its cost.",
+      "chart": "Typical prompt, in characters",
+      "b": "182k",
+      "a": "48k"
+    },
+    "photo": {
+      "t": "AI photo audit",
+      "d": "False alarms on valid photos, across a 152-case benchmark I built. It still flags about 92% of clearly bad ones.",
+      "alt": "Illustration of eight audited car photos, one of them flagged"
+    },
+    "flow": {
+      "t": "Workflow engine",
+      "d": "Requests per webhook after moving 18 automations off Pipefy. It also fixed 170+ cards that were out of sync."
+    },
+    "nfe": {
+      "t": "Electronic invoicing",
+      "d": "Less time to issue a tax invoice, across 14 locations and 4 codebases"
+    },
+    "voucher": {
+      "t": "Campaigns and contracts",
+      "price": "US$650/month",
+      "d": "Voucherify subscription, replaced by our own campaign engine",
+      "more": "I also built contract signing with an audit trail and a complaints hub with AI triage"
+    },
+    "vivo": {
+      "role": "Software Engineer Intern",
+      "period": "Sep 2025 to May 2026",
+      "lead": "The only developer on the backlog team at one of Brazil's largest telecoms.",
+      "tiles": [
+        {
+          "n": "99%",
+          "d": "lower latency on historical queries, with Next.js, FastAPI, Rust parsers and a RAM/Parquet cache"
+        },
+        {
+          "n": "12 h",
+          "d": "saved every week, roughly, by Playwright automations"
+        },
+        {
+          "n": "2 → 1",
+          "d": "B2B and B2C data unified in one Python pipeline, with atomic table swaps to avoid downtime"
+        }
+      ]
+    },
+    "bg": {
+      "title": "Education and languages",
+      "rows": [
+        {
+          "a": "PUCPR",
+          "b": "B.Sc. in Software Engineering",
+          "c": "2024 to 2028"
+        },
+        {
+          "a": "Layton Christian Academy",
+          "b": "High school diploma, exchange program in Utah, USA",
+          "c": "2023 to 2024"
+        },
+        {
+          "a": "Languages",
+          "b": "Portuguese (native), English (C2), Spanish (basic)",
+          "c": ""
+        }
+      ]
+    },
+    "graviq": {
+      "role": "Co-founder",
+      "d": "We build AI agent teams for industrial companies"
+    }
+  },
   "Work": {
-    "title": "Projects of my own",
+    "title": "My own projects",
     "copy": "Copy",
     "copied": "Copied",
     "site": "Site",
     "code": "Code",
     "private": "Private code",
-    "more": "More projects",
-    "kybernus": {
-      "tag": "Open source CLI",
-      "d": "Generates a production-ready project in under 60 seconds, with authentication, Docker, Terraform, CI/CD and Stripe already set up. Pick NestJS, Express, Next.js, Spring Boot or FastAPI, and clean, hexagonal or MVC architecture.",
-      "fact": "40+ GitHub stars and 100+ developers in the first month"
-    },
-    "vanguarda": {
-      "tag": "Core banking API",
-      "d": "Bank transfers that never run twice and never corrupt a balance. Idempotency keys in Redis, a double-entry ledger, and distributed locks with SERIALIZABLE transactions. Java 21, Spring Boot, RabbitMQ, and AWS through Terraform.",
-      "fact": "56 automated tests, and zero balance corruption with 100 concurrent threads",
-      "ledger": "One transfer, two entries",
-      "account": "Account",
-      "debit": "Debit",
-      "credit": "Credit",
-      "sum": "Difference",
-      "sample": "Sample data"
-    },
+    "kybernus": "Open source CLI. NestJS, Express, Next.js, Spring Boot or FastAPI, with auth, Docker, CI/CD and Stripe already set up.",
+    "kfact": "GitHub stars, and 100+ developers in the first month",
+    "vanguarda": "Core banking API in Java 21. Transfers never run twice, thanks to idempotency keys, a double-entry ledger and distributed locks.",
+    "vfact": "concurrent threads, zero corrupted balances",
     "others": [
       {
         "name": "Alyra",
-        "d": "iOS and Android finance app whose assistant operates the app through 55 tools and asks for confirmation before destructive actions.",
-        "stack": "React Native, FastAPI, PostgreSQL",
+        "d": "Finance app for iOS and Android with an assistant that has 55 tools",
         "href": ""
       },
       {
         "name": "Trevi Finanças",
-        "d": "Send a receipt photo on Telegram and Gemini turns it into a structured expense, with a web dashboard for goals and charts.",
-        "stack": "Python, FastAPI, Gemini, React",
+        "d": "Receipt photo on Telegram in, structured expense out",
         "href": "https://github.com/ViniMTrevisan/Trevi-Financas"
       },
       {
         "name": "DayRide",
-        "d": "Transport and carpool management with Google Maps routing, Stripe subscriptions and an installable PWA.",
-        "stack": "Next.js, TypeScript, Drizzle, Stripe",
+        "d": "Carpool management with Google Maps routing and Stripe",
         "href": "https://github.com/ViniMTrevisan/Dayride"
       },
       {
-        "name": "Spring E-commerce API",
-        "d": "Rotating refresh tokens in HttpOnly cookies, role-based access, Stripe webhooks and Docker deployment.",
-        "stack": "Java, Spring Boot, MySQL, Stripe",
+        "name": "Spring E-commerce",
+        "d": "Java API with rotating tokens, roles and Stripe webhooks",
         "href": "https://github.com/ViniMTrevisan/spring-e-commerce"
       },
       {
         "name": "Veterano Cloud",
-        "d": "Mentorship between senior students and freshmen, with microfrontends, a Kong gateway and a BFF on Azure.",
-        "stack": "React, Azure Functions, Kong",
+        "d": "Student mentorship on Azure, with microfrontends and Kong",
         "href": "https://github.com/ViniMTrevisan/pjbl-mentoria-cloud"
       }
     ]
-  },
-  "Stack": {
-    "title": "What I work with",
-    "work": "Used at work",
-    "own": "Used in my own projects",
-    "work_groups": [
-      {
-        "t": "Frontend",
-        "i": "Angular, React, Next.js"
-      },
-      {
-        "t": "Backend",
-        "i": "TypeScript, NestJS, Node.js, Python, FastAPI"
-      },
-      {
-        "t": "AI",
-        "i": "Agents, RAG, tool calling, prompt engineering, LLM evaluation"
-      },
-      {
-        "t": "Data",
-        "i": "MongoDB, BigQuery, SQL Server, Pandas"
-      },
-      {
-        "t": "Cloud",
-        "i": "GCP, DigitalOcean, CI/CD"
-      }
-    ],
-    "own_groups": [
-      {
-        "t": "Mobile",
-        "i": "React Native, Expo"
-      },
-      {
-        "t": "Backend",
-        "i": "Java 21, Spring Boot, RabbitMQ"
-      },
-      {
-        "t": "Data",
-        "i": "PostgreSQL, Redis, MySQL"
-      },
-      {
-        "t": "Cloud",
-        "i": "AWS, Terraform, Docker, Azure"
-      }
-    ]
-  },
-  "About": {
-    "title": "About me",
-    "p": [
-      "I started with JavaScript in 2022, went through Python, Java and TypeScript, and now I work across the whole stack. The problems I like most are the ones where being wrong is expensive: money, bookings, and AI that acts on its own.",
-      "I'm studying Software Engineering at PUCPR until 2028, and I spent a school year in Utah, so I work comfortably in English. I'm also a co-founder of Graviq, where we build AI agent teams for industrial companies."
-    ],
-    "facts": [
-      {
-        "l": "Based in",
-        "v": "Curitiba, Brazil (UTC-3)"
-      },
-      {
-        "l": "Languages",
-        "v": "Portuguese (native), English (C2), Spanish (basic)"
-      },
-      {
-        "l": "Open to",
-        "v": "Remote and contractor roles"
-      }
-    ]
-  },
-  "Contact": {
-    "title": "Have a role or a project in mind?",
-    "sub": "Email me about full stack or applied AI roles",
-    "copy": "Copy email",
-    "copied": "Copied",
-    "cv": "Download CV",
-    "rights": "© {year} Vinicius Meier Trevisan"
   }
 }
